@@ -1,0 +1,125 @@
+{
+  "design": {
+    "phantom_name": "neck_ijv_carotid_stage2",
+    "block_mm": {
+      "length": 160.0,
+      "width": 120.0,
+      "height": 45.0
+    },
+    "vessels": [
+      {
+        "id": "internal_jugular_vein",
+        "shape": "straight",
+        "diameter_mm": 5.946,
+        "depth_to_top_mm": 11.4,
+        "centerline_depth_mm": 14.373000000000001,
+        "y_offset_mm": -4.66
+      },
+      {
+        "id": "common_carotid_artery",
+        "shape": "straight",
+        "diameter_mm": 6.705,
+        "depth_to_top_mm": 12.24,
+        "centerline_depth_mm": 15.592500000000001,
+        "y_offset_mm": 4.66
+      }
+    ]
+  },
+  "mesh_checks": {
+    "tissue_block": {
+      "stl_path": "reports/cad/neck_ijv_carotid_stage2_tissue_block.stl",
+      "is_watertight": true,
+      "cadquery_volume_mm3": 853907.67,
+      "trimesh_volume_mm3": 853910.3,
+      "volume_rel_error": 0.0,
+      "bounds_mm": [
+        [
+          -80.0,
+          -60.0,
+          -45.0
+        ],
+        [
+          80.0,
+          60.0,
+          0.0
+        ]
+      ]
+    },
+    "mould_lower": {
+      "stl_path": "reports/cad/neck_ijv_carotid_stage2_mould_lower.stl",
+      "is_watertight": true,
+      "cadquery_volume_mm3": 202608.11,
+      "trimesh_volume_mm3": 202607.98,
+      "volume_rel_error": 0.0,
+      "bounds_mm": [
+        [
+          -88.0,
+          -68.0,
+          -49.0
+        ],
+        [
+          88.0,
+          68.0,
+          -17.5
+        ]
+      ]
+    },
+    "mould_upper": {
+      "stl_path": "reports/cad/neck_ijv_carotid_stage2_mould_upper.stl",
+      "is_watertight": true,
+      "cadquery_volume_mm3": 105143.45,
+      "trimesh_volume_mm3": 105143.88,
+      "volume_rel_error": 0.0,
+      "bounds_mm": [
+        [
+          -88.0,
+          -68.0,
+          -22.5
+        ],
+        [
+          88.0,
+          68.0,
+          0.0
+        ]
+      ]
+    },
+    "cores": {
+      "stl_path": "reports/cad/neck_ijv_carotid_stage2_cores.stl",
+      "is_watertight": true,
+      "cadquery_volume_mm3": 12929.02,
+      "trimesh_volume_mm3": 12925.04,
+      "volume_rel_error": 0.00031,
+      "bounds_mm": [
+        [
+          -95.01,
+          -8.82,
+          -19.79
+        ],
+        [
+          101.0,
+          9.35,
+          -9.71
+        ]
+      ]
+    },
+    "landmarks": {
+      "stl_path": "reports/cad/neck_ijv_carotid_stage2_landmarks.stl",
+      "is_watertight": true,
+      "cadquery_volume_mm3": 32110.22,
+      "trimesh_volume_mm3": 32096.91,
+      "volume_rel_error": 0.00041,
+      "bounds_mm": [
+        [
+          -60.0,
+          -126.0,
+          -30.0
+        ],
+        [
+          67.5,
+          32.0,
+          -8.5
+        ]
+      ]
+    }
+  }
+}

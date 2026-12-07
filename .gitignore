@@ -1,0 +1,37 @@
+# Python / Virtualenv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Secrets & Environment
+.env
+.env.*
+kaggle.json
+*.pem
+*.key
+
+# Raw & Processed Datasets (NEVER commit data)
+data/raw/
+data/processed/
+*.nii
+*.nii.gz
+*.tif
+*.tiff
+*.zip
+*.tar.gz
+*.7z
+
+# Model Checkpoints & Large Run Outputs
+*.pt
+*.pth
+*.ckpt
+*.onnx
+runs/
+
+# OS & Editor
+.DS_Store
+.ipynb_checkpoints/

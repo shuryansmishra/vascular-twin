@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vascular Phantom Digital Twin — Interactive 3D Portal & Preliminary Plan</title>
+<style>
+  :root {
+    --bg: #0b111e; --panel: #11192b; --card: #162138; --border: #253453;
+    --text: #e6edf7; --muted: #94a3b8; --accent: #38bdf8; --ok: #22c55e; --warn: #f43f5e; --amber: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  a { color: var(--accent); text-decoration: none; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 20px 18px 48px; }
+  header { background: linear-gradient(135deg, #10192e, #162442); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; margin-bottom: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+  h1 { margin: 0 0 6px; font-size: 1.45rem; }
+  .sub { margin: 0; color: var(--muted); font-size: 0.92rem; max-width: 720px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; border: 1px solid var(--border); cursor: pointer; }
+  .btn-primary { background: #0284c7; color: #fff; border-color: #0ea5e9; }
+  .btn-primary:hover { background: #0369a1; }
+  .btn-sec { background: var(--card); color: var(--text); }
+  .btn-sec:hover { border-color: var(--accent); }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.02em; }
+  .pill-sim { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; }
+  .pill-ok { background: #064e3b; color: #6ee7b7; }
+  .pill-warn { background: #4c0519; color: #fda4af; }
+  .grid-sim { display: grid; grid-template-columns: 320px 1fr 340px; gap: 14px; margin-bottom: 20px; }
+  @media (max-width: 1080px) { .grid-sim { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .panel h2 { margin: 0 0 10px; font-size: 1.0rem; color: #f8fafc; }
+  label { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+  label span { float: right; color: var(--text); font-weight: 600; }
+  select, input[type=range] { width: 100%; margin-top: 3px; accent-color: var(--accent); }
+  select { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font-size: 0.84rem; }
+  canvas { display: block; width: 100%; border-radius: 8px; background: #070b14; border: 1px solid var(--border); }
+  #cv3d { height: 470px; cursor: grab; touch-action: none; }
+  #cv3d:active { cursor: grabbing; }
+  #cvus { height: 270px; }
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+  .kpi .k { font-size: 0.72rem; color: var(--muted); }
+  .kpi .v { font-size: 0.98rem; font-weight: 700; margin-top: 2px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 12px; }
+  .tab { padding: 7px 14px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border); color: var(--muted); cursor: pointer; font-weight: 600; font-size: 0.86rem; }
+  .tab.active { background: #0c4a6e; color: #fff; border-color: var(--accent); }
+  .tab-body { display: none; }
+  .tab-body.active { display: block; }
+  .fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; }
+  figure { margin: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+  figure img { width: 100%; border-radius: 6px; background: #fff; }
+  figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 8px; }
+  th, td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; }
+  th { background: var(--card); }
+  .note { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div style="margin-bottom:6px;">
+        <span class="pill pill-sim">SIMULATED 3D DIGITAL TWIN</span>
+        <span class="pill pill-ok">SEGTHY &amp; MENDELEY GPU VERIFIED</span>
+        <span class="pill pill-warn">LAB DATA NEEDED</span>
+      </div>
+      <h1>Ultrasound-Guided Vascular Access Phantom — Digital Twin</h1>
+      <p class="sub">Open-source two-stage vascular phantom (Stage 1: peripheral 3-vein forearm block; Stage 2: 16-volunteer SegThy IJV + Carotid neck block with trachea/clavicle landmarks), CAD DRC suite, physics simulators, and segmentation/RL benchmarks.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="preliminary_plan_3page.pdf" download>Download Preliminary Plan (PDF)</a>
+      <a class="btn btn-sec" href="preliminary_plan_3page.docx" download>Download DOCX</a>
+      <a class="btn btn-sec" href="https://github.com/shuryansmishra/vascular-twin" target="_blank" rel="noopener">GitHub Repository</a>
+    </div>
+  </header>
+
+  <section class="grid-sim">
+    <div class="panel">
+      <h2>1. Phantom &amp; Tissue Controls</h2>
+      <label>Anatomy Stage
+        <select id="stage">
+          <option value="neck" selected>Stage 2: SegThy Neck (IJV + Carotid)</option>
+          <option value="peripheral">Stage 1: Peripheral (3-Vein Bifurcated)</option>
+        </select>
+      </label>
+      <label>Tissue Material Proxy (Simulated)
+        <select id="material">
+          <option value="pvac" selected>PVA-c Hydrogel (Nisar 2020 proxy: 1540 m/s)</option>
+          <option value="sonoguar">SonoGuar Guar-Borax (Bikkani 2026: 1525 m/s)</option>
+          <option value="silicone">Pure Silicone Bulk (1000 m/s 1.54x Pitfall)</option>
+        </select>
+      </label>
+      <label>Speed of Sound c (m/s) <span id="v_c">1540</span>
+        <input id="c_ms" type="range" min="950" max="1650" step="10" value="1540" />
+      </label>
+      <label>Probe X (along vessel, mm) <span id="v_px">0</span>
+        <input id="px" type="range" min="-65" max="65" step="2" value="0" />
+      </label>
+      <label>Probe Y (lateral, mm) <span id="v_py">0</span>
+        <input id="py" type="range" min="-35" max="35" step="1" value="0" />
+      </label>
+      <label>Probe Compression (kPa) <span id="v_press">16</span>
+        <input id="press" type="range" min="0" max="40" step="2" value="16" />
+      </label>
+      <label>Vessel Wall Stiffness Proxy (kPa) <span id="v_stiff">25</span>
+        <input id="stiff" type="range" min="10" max="60" step="2" value="25" />
+      </label>
+      <label>Needle Entry Y (mm) <span id="v_ey">-18</span>
+        <input id="ey" type="range" min="-30" max="30" step="1" value="-18" />
+      </label>
+      <label>Insertion Angle (deg) <span id="v_ang">44</span>
+        <input id="ang" type="range" min="15" max="65" step="1" value="44" />
+      </label>
+      <label>Needle Advance (mm) <span id="v_dep">19</span>
+        <input id="dep" type="range" min="0" max="35" step="1" value="19" />
+      </label>
+      <label>Needle Gauge
+        <select id="gauge">
+          <option value="1.27" selected>18 G (OD 1.27 mm)</option>
+          <option value="0.91">20 G (OD 0.91 mm)</option>
+          <option value="0.82">21 G (OD 0.82 mm)</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="panel">
+      <h2>2. Interactive 3D Tissue–Vessel–Probe–Needle Viewport (Drag to Orbit · Wheel to Zoom)</h2>
+      <canvas id="cv3d"></canvas>
+      <p class="note">Blue = collapsible vein · Red = stiff artery · Purple = 40×10 mm transducer &amp; scan plane · Green = needle &amp; true tip · Amber = ultrasound-apparent tip (when c &ne; 1540 m/s).</p>
+    </div>
+
+    <div class="panel">
+      <h2>3. Coupled US Scan Slice (SIMULATED)</h2>
+      <canvas id="cvus"></canvas>
+      <div class="kpis">
+        <div class="kpi"><div class="k">Needle Status</div><div class="v" id="k_status">—</div></div>
+        <div class="kpi"><div class="k">Vein Area Ratio</div><div class="v" id="k_ratio">—</div></div>
+        <div class="kpi"><div class="k">Axial Force (SIM)</div><div class="v" id="k_force">—</div></div>
+        <div class="kpi"><div class="k">Apparent Tip Depth</div><div class="v" id="k_zapp">—</div></div>
+        <div class="kpi"><div class="k">Nearest Vessel</div><div class="v" id="k_near">—</div></div>
+        <div class="kpi"><div class="k">Surface Indent</div><div class="v" id="k_ind">—</div></div>
+      </div>
+      <p class="note">Slide <b>Probe Compression</b> to observe IJV venous collapse vs stiffer carotid persistence, or switch to <b>Silicone (1000 m/s)</b> to see the 1.54× apparent depth shift.</p>
+    </div>
+  </section>
+
+  <div class="tabs">
+    <button class="tab active" data-t="t1">CAD &amp; DRC (7/7 PASS)</button>
+    <button class="tab" data-t="t2">Ultrasound Physics (Level-1 &amp; k-Wave)</button>
+    <button class="tab" data-t="t3">AI Segmentation (Kaggle T4 E1) &amp; Needle RL (E3)</button>
+    <button class="tab" data-t="t4">Claims Ledger &amp; Validation Data</button>
+  </div>
+
+  <div id="t1" class="tab-body active">
+    <div class="fig-grid">
+      <figure>
+        <img src="assets/neck_ijv_carotid_stage2_preview.png" alt="Stage 2 Neck CAD" />
+        <figcaption><b>Stage 2 Neck CAD (`160×120×45 mm`):</b> Parameterized from 16 SegThy volunteers (12,509 slices): Carotid `6.705 mm`, IJV `5.946 mm`, spacing `9.14 mm`, split casting mould, pull-out cores &amp; landmarks. Watertight STL volume error &le; `0.088%`, `7/7` DRC PASS.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/peripheral_vata_stage1_preview.png" alt="Stage 1 Peripheral CAD" />
+        <figcaption><b>Stage 1 Peripheral CAD (`178×102×32 mm`):</b> VATA benchmark 3-vein design (`5 mm @ 7.5 mm`, `7 mm -> 2×5 mm @ 12 mm` bifurcation, `9 mm @ 15 mm`) with alignment pins &amp; `0.5 mm` air-bleed slope. `7/7` DRC PASS.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div id="t2" class="tab-body">
+    <div class="fig-grid">
+      <figure>
+        <img src="assets/speed_of_sound_check_SIMULATED.png" alt="Speed of Sound Check" />
+        <figcaption><b>Speed-of-Sound Pitfall Check (`SIMULATED`):</b> `11.99 mm` at `c=1540 m/s` vs `18.48 mm` at `c=1000 m/s` (`1.541x` distortion), explaining why pure silicone bulk must be avoided.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/level2_kwave_neck_SIMULATED.png" alt="Level 2 k-Wave Neck" />
+        <figcaption><b>Level-2 `k-wave-python` CPU Neck Physics (`SIMULATED`):</b> `96×128` grid (`0.35 mm` spacing) embedding IJV + Carotid + PLA trachea acoustic impedance reflector (`RF [100, 728]`, max `115.9 kPa`).</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/level1_bmode_SIMULATED.png" alt="Level 1 B-mode Grid" />
+        <figcaption><b>Level-1 Domain-Randomized B-Mode Samples (`SIMULATED`):</b> Short- and long-axis synthesis with cyan ground-truth lumen contours (`mean CNR = 5.994 dB`).</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div id="t3" class="tab-body">
+    <div class="fig-grid">
+      <figure>
+        <img src="assets/e1_finetune_REAL_SEGTHY.png" alt="SegThy E1" />
+        <figcaption><b>E1 SegThy (`n=930` slices, 16 subjects, Tesla T4):</b> At `10%` real labels, sim-then-real reaches `0.8316` Dice vs `0.7112` ImageNet (`+0.1204`) and `0.3599` scratch (`0.8661` at 100%).</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/e1_finetune_REAL_MENDELEY.png" alt="Mendeley E1" />
+        <figcaption><b>E1 Mendeley Carotid (`n=1,100` frames, 11 subjects, Tesla T4):</b> Sim-then-real leads at every fraction: `0.8953` vs `0.8545` (`10%`), `0.9223` (`25%`), and `0.9446` Dice / `0.682 mm` HD95 (`100%`).</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/e3_rl_vs_heuristic_SIMULATED.png" alt="E3 RL" />
+        <figcaption><b>E3 Needle-Steering Benchmark (`SIMULATED`, 250k PPO × 3 seeds):</b> Closed-loop heuristic leads at low noise (`0.998 ± 0.004`), while PPO matches at `3.0 mm` (`0.833 ± 0.062` vs `0.832 ± 0.053`, fewer artery hits).</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/needle_force_traces_SIMULATED.png" alt="Needle Force Traces" />
+        <figcaption><b>Analytic 18 G Puncture Force Traces (`SIMULATED`):</b> Skin entry peak, vessel wall indentation, lumen drop, and shaft friction baseline prior to lab load-cell trials.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div id="t4" class="tab-body">
+    <div class="panel">
+      <h2>Verification Summary (`docs/claims.md`)</h2>
+      <table>
+        <thead><tr><th>Claim</th><th>Summary</th><th>Evidence</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><b>CLM-01 / 02</b></td><td>Watertight CAD STLs (`<=0.088%` vol error) &amp; `7/7` DRC pass</td><td>`cad_summary.json`, `fit_report.md`, `pytest`</td><td><span class="pill pill-ok">supported</span></td></tr>
+          <tr><td><b>CLM-03 / 04</b></td><td>Level-1 `1.541x` SoS test &amp; Level-2 `k-wave-python` neck RF</td><td>`sim_summary_SIMULATED.json`</td><td><span class="pill pill-sim">supported (SIMULATED)</span></td></tr>
+          <tr><td><b>CLM-05</b></td><td>3-seed E3 PPO vs heuristic needle-steering RL</td><td>`e3_results_SIMULATED.csv`</td><td><span class="pill pill-sim">supported (SIMULATED)</span></td></tr>
+          <tr><td><b>CLM-06</b></td><td>Neck phantom targets match 16-volunteer SegThy percentiles</td><td>`design_neck.yaml` (`12,509` slices)</td><td><span class="pill pill-ok">supported</span></td></tr>
+          <tr><td><b>CLM-07</b></td><td>Sim-then-real improves 10–25% Dice on SegThy &amp; Mendeley</td><td>`e1_summary_REAL_{SEGTHY,MENDELEY}.csv` (Tesla T4)</td><td><span class="pill pill-ok">supported</span></td></tr>
+          <tr><td><b>CLM-08 / 09</b></td><td>Physical coupon `c`, `alpha`, durability &amp; expert SUS</td><td>`lab_data/*.csv`, `Protocol 06`</td><td><span class="pill pill-warn">LAB DATA NEEDED</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const CFGS = {
+  neck: {
+    L: 160, W: 120, H: 45, skin: 1.5, tracheaY: 24.0,
+    vessels: [
+      { id: "IJV", kind: "vein", r: 2.973, y0: -4.66, z0: 14.373, p0: [-80, -4.66, 14.62], p1: [80, -4.66, 14.12] },
+      { id: "Carotid", kind: "artery", r: 3.3525, y0: 4.66, z0: 15.59, p0: [-80, 4.66, 15.84], p1: [80, 4.66, 15.34] }
+    ]
+  },
+  peripheral: {
+    L: 178, W: 102, H: 32, skin: 1.0, tracheaY: null,
+    vessels: [
+      { id: "Vein_5mm", kind: "vein", r: 2.5, p0: [-89, -30, 10.25], p1: [89, -30, 9.75] },
+      { id: "Vein_7mm_trunk", kind: "vein", r: 3.5, p0: [-89, 0, 15.5], p1: [0, 0, 15.35] },
+      { id: "Branch_L", kind: "vein", r: 2.5, p0: [0, 0, 15.35], p1: [89, -12, 15.0] },
+      { id: "Branch_R", kind: "vein", r: 2.5, p0: [0, 0, 15.35], p1: [89, 12, 15.0] },
+      { id: "Vein_9mm", kind: "vein", r: 4.5, p0: [-89, 30, 19.75], p1: [89, 30, 19.25] }
+    ]
+  }
+};
+const PRESETS = {
+  pvac: { c: 1540, stiff: 25 },
+  sonoguar: { c: 1525, stiff: 22 },
+  silicone: { c: 1000, stiff: 48 }
+};
+
+const els = {
+  stage: document.getElementById("stage"),
+  material: document.getElementById("material"),
+  c_ms: document.getElementById("c_ms"),
+  px: document.getElementById("px"),
+  py: document.getElementById("py"),
+  press: document.getElementById("press"),
+  stiff: document.getElementById("stiff"),
+  ey: document.getElementById("ey"),
+  ang: document.getElementById("ang"),
+  dep: document.getElementById("dep"),
+  gauge: document.getElementById("gauge")
+};
+
+els.material.addEventListener("change", () => {
+  const p = PRESETS[els.material.value];
+  if (p) { els.c_ms.value = p.c; els.stiff.value = p.stiff; }
+  update();
+});
+Object.values(els).forEach(el => el.addEventListener("input", update));
+
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-body").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(btn.dataset.t).classList.add("active");
+  });
+});
+
+const cv3d = document.getElementById("cv3d");
+const ctx3 = cv3d.getContext("2d");
+const cvus = document.getElementById("cvus");
+const ctxU = cvus.getContext("2d");
+
+let yaw = -0.62, pitch = 0.42, zoom = 1.0, drag = false, lx = 0, ly = 0;
+function resizeAll() {
+  const dpr = window.devicePixelRatio || 1;
+  cv3d.width = cv3d.clientWidth * dpr;
+  cv3d.height = cv3d.clientHeight * dpr;
+  ctx3.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cvus.width = Math.max(1, cvus.clientWidth);
+  cvus.height = Math.max(1, cvus.clientHeight);
+}
+window.addEventListener("resize", () => { resizeAll(); update(); });
+cv3d.addEventListener("pointerdown", e => { drag = true; lx = e.clientX; ly = e.clientY; cv3d.setPointerCapture(e.pointerId); });
+cv3d.addEventListener("pointerup", () => { drag = false; });
+cv3d.addEventListener("pointermove", e => {
+  if (!drag) return;
+  yaw += (e.clientX - lx) * 0.008;
+  pitch = Math.max(-1.35, Math.min(1.35, pitch + (e.clientY - ly) * 0.008));
+  lx = e.clientX; ly = e.clientY;
+  update();
+});
+cv3d.addEventListener("wheel", e => {
+  e.preventDefault();
+  zoom = Math.max(0.55, Math.min(2.4, zoom * (e.deltaY > 0 ? 0.93 : 1.07)));
+  update();
+}, { passive: false });
+
+function ptSegDist3(pt, a, b) {
+  const ab = [b[0]-a[0], b[1]-a[1], b[2]-a[2]];
+  const den = ab[0]*ab[0] + ab[1]*ab[1] + ab[2]*ab[2];
+  const t = den > 1e-9 ? Math.max(0, Math.min(1, ((pt[0]-a[0])*ab[0] + (pt[1]-a[1])*ab[1] + (pt[2]-a[2])*ab[2]) / den)) : 0;
+  const q = [a[0]+t*ab[0], a[1]+t*ab[1], a[2]+t*ab[2]];
+  return Math.hypot(pt[0]-q[0], pt[1]-q[1], pt[2]-q[2]);
+}
+
+function computeState() {
+  const cfg = CFGS[els.stage.value];
+  const c_ms = +els.c_ms.value, px = +els.px.value, py = +els.py.value;
+  const press = +els.press.value, stiff = +els.stiff.value;
+  const ey = +els.ey.value, angDeg = +els.ang.value, dep = +els.dep.value, od = +els.gauge.value;
+
+  document.getElementById("v_c").textContent = c_ms;
+  document.getElementById("v_px").textContent = px;
+  document.getElementById("v_py").textContent = py;
+  document.getElementById("v_press").textContent = press;
+  document.getElementById("v_stiff").textContent = stiff;
+  document.getElementById("v_ey").textContent = ey;
+  document.getElementById("v_ang").textContent = angDeg;
+  document.getElementById("v_dep").textContent = dep;
+
+  const indent = Math.min(4.5, 0.14 * press * (25 / Math.max(stiff, 5)));
+  const vRatio = 1 / (1 + press / Math.max(stiff, 1));
+  const aRatio = 1 / (1 + press / Math.max(stiff * 4.5, 1));
+  const rad = angDeg * Math.PI / 180;
+  const entry = [0, ey, 0];
+  const tip = [0, ey + dep * Math.cos(rad), dep * Math.sin(rad)];
+  const sos = 1540 / c_ms;
+  const zApp = tip[2] * sos;
+
+  let nearD = 1e9, nearId = "—", status = tip[2] <= cfg.H ? "IN_TISSUE" : "OUT_OF_BLOCK";
+  const segs = cfg.vessels.map(v => {
+    const isArt = v.kind === "artery";
+    const ratio = isArt ? aRatio : vRatio;
+    const mx = 0.5 * (v.p0[0] + v.p1[0]);
+    const w = Math.exp(-0.5 * Math.pow(Math.min(Math.abs(px - mx), 60) / 28, 2));
+    const eff = 1 - w * (1 - ratio);
+    const rz = v.r * eff, ry = v.r / Math.sqrt(Math.max(eff, 0.25));
+    const dc = ptSegDist3(tip, v.p0, v.p1);
+    const clr = dc - 0.5 * (rz + ry);
+    if (clr < nearD) { nearD = clr; nearId = v.id; }
+    if (dc <= Math.max(rz, 0.5)) status = isArt ? "ARTERY_HIT_HAZARD" : "INSIDE_VEIN_LUMEN";
+    return { ...v, rz, ry };
+  });
+
+  let force = 0;
+  if (tip[2] > 0 && tip[2] < cfg.skin) force = 1.44 * od * Math.pow(tip[2] / cfg.skin, 2);
+  else if (tip[2] >= cfg.skin) force = 0.30 * od + 0.035 * tip[2] + (status === "INSIDE_VEIN_LUMEN" ? 0.45 : 0);
+
+  return { cfg, c_ms, px, py, press, indent, vRatio, aRatio, entry, tip, sos, zApp, force, nearId, nearD, status, segs };
+}
+
+function draw3D(S) {
+  const w = cv3d.clientWidth, h = cv3d.clientHeight;
+  ctx3.clearRect(0, 0, w, h);
+  const { cfg } = S;
+  const proj = (x, y, z) => {
+    const zc = -(z - cfg.H * 0.45);
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const x1 = x * cy - y * sy, y1 = x * sy + y * cy;
+    const z2 = zc * cp - y1 * sp, y2 = zc * sp + y1 * cp;
+    const sc = (Math.min(w, h) / (cfg.L * 1.15)) * zoom, p = 520 / (520 - y2);
+    return { u: w * 0.5 + x1 * sc * p, v: h * 0.52 - z2 * sc * p };
+  };
+  const line = (a, b, col, lw=1.4, dash=[]) => {
+    const p = proj(...a), q = proj(...b);
+    ctx3.save(); ctx3.strokeStyle = col; ctx3.lineWidth = lw;
+    if (dash.length) ctx3.setLineDash(dash);
+    ctx3.beginPath(); ctx3.moveTo(p.u, p.v); ctx3.lineTo(q.u, q.v); ctx3.stroke(); ctx3.restore();
+  };
+  const poly = (pts, fill, stroke, lw=1) => {
+    const ps = pts.map(p => proj(...p));
+    ctx3.save(); ctx3.beginPath();
+    ps.forEach((p, i) => i ? ctx3.lineTo(p.u, p.v) : ctx3.moveTo(p.u, p.v));
+    ctx3.closePath();
+    if (fill) { ctx3.fillStyle = fill; ctx3.fill(); }
+    if (stroke) { ctx3.strokeStyle = stroke; ctx3.lineWidth = lw; ctx3.stroke(); }
+    ctx3.restore();
+  };
+
+  const hx = cfg.L/2, hy = cfg.W/2, hz = cfg.H;
+  const top = [[-hx,-hy,0],[hx,-hy,0],[hx,hy,0],[-hx,hy,0]];
+  const bot = [[-hx,-hy,hz],[hx,-hy,hz],[hx,hy,hz],[-hx,hy,hz]];
+  poly(bot, "rgba(30,41,59,0.28)", "rgba(100,116,139,0.45)");
+  poly(top, "rgba(248,196,170,0.09)", "rgba(148,163,184,0.65)", 1.2);
+  for (let k = 0; k < 4; k++) line(top[k], bot[k], "rgba(100,116,139,0.4)");
+
+  if (cfg.tracheaY !== null) line([-hx*0.75, cfg.tracheaY, 18], [hx*0.75, cfg.tracheaY, 18], "rgba(226,232,240,0.35)", 4, [5,5]);
+
+  S.segs.forEach(s => {
+    const isArt = s.kind === "artery";
+    const stroke = isArt ? "rgba(244,63,94,0.85)" : "rgba(56,189,248,0.85)";
+    const fill = isArt ? "rgba(244,63,94,0.20)" : "rgba(56,189,248,0.20)";
+    let prev = null;
+    for (let i = 0; i <= 12; i++) {
+      const t = i / 12;
+      const cx = s.p0[0]+t*(s.p1[0]-s.p0[0]), cy = s.p0[1]+t*(s.p1[1]-s.p0[1]), cz = s.p0[2]+t*(s.p1[2]-s.p0[2]);
+      const ring = Array.from({length:12}, (_,j) => {
+        const a = (j/12)*Math.PI*2;
+        return [cx, cy + s.ry*Math.cos(a), cz + s.rz*Math.sin(a)];
+      });
+      if (i===0 || i===6 || i===12) poly(ring, fill, stroke, 1.3);
+      if (prev) for (let j=0; j<12; j+=3) line(prev[j], ring[j], stroke, 0.9);
+      prev = ring;
+    }
+  });
+
+  // Scan plane & Probe (40x10 mm footprint)
+  poly([[S.px, S.py-20, S.indent], [S.px, S.py+20, S.indent], [S.px, S.py+20, hz], [S.px, S.py-20, hz]], "rgba(167,139,250,0.12)", "rgba(167,139,250,0.75)", 1.3);
+  const pb = [[S.px-5, S.py-20, S.indent], [S.px+5, S.py-20, S.indent], [S.px+5, S.py+20, S.indent], [S.px-5, S.py+20, S.indent]];
+  const pt = pb.map(p => [p[0], p[1], p[2]-14]);
+  poly(pb, "rgba(139,92,246,0.35)", "#c4b5fd", 1.4);
+  poly(pt, "rgba(91,33,182,0.55)", "#ddd6fe", 1.2);
+  for (let k=0; k<4; k++) line(pb[k], pt[k], "#c4b5fd", 1.2);
+
+  // Needle + true tip + apparent tip ghost
+  const ext = [S.entry[0], S.entry[1] - (S.tip[1]-S.entry[1])*0.4, S.entry[2] - (S.tip[2]-S.entry[2])*0.4];
+  line(ext, S.entry, "#94a3b8", 2.2);
+  line(S.entry, S.tip, "#22c55e", 3.0);
+  const pTip = proj(...S.tip);
+  ctx3.fillStyle = "#4ade80"; ctx3.beginPath(); ctx3.arc(pTip.u, pTip.v, 5, 0, Math.PI*2); ctx3.fill();
+  if (Math.abs(S.zApp - S.tip[2]) > 0.35) {
+    line(S.tip, [S.tip[0], S.tip[1], S.zApp], "#f59e0b", 1.3, [3,3]);
+    const pApp = proj(S.tip[0], S.tip[1], S.zApp);
+    ctx3.fillStyle = "#fbbf24"; ctx3.beginPath(); ctx3.arc(pApp.u, pApp.v, 4.5, 0, Math.PI*2); ctx3.fill();
+  }
+}
+
+function drawUS(S) {
+  const w = cvus.clientWidth, h = cvus.clientHeight;
+  const img = ctxU.createImageData(w, h);
+  const fovW = 40, fovD = 32; // mm
+  for (let row = 0; row < h; row++) {
+    const zDisp = (row / h) * fovD;
+    const zTrue = zDisp / S.sos;
+    const atten = Math.exp(-0.045 * zTrue);
+    for (let col = 0; col < w; col++) {
+      const yLat = S.py + (col / w - 0.5) * fovW;
+      const noise = ((Math.sin(row * 12.9898 + col * 78.233) * 43758.5453) % 1 + 1) % 1;
+      let val = (0.42 + 0.28 * noise) * atten;
+      if (zTrue < S.cfg.skin) val = 0.85;
+      S.segs.forEach(s => {
+        const x0 = s.p0[0], x1 = s.p1[0];
+        if (S.px >= Math.min(x0,x1) && S.px <= Math.max(x0,x1)) {
+          const t = (S.px - x0) / Math.max(x1 - x0, 1e-6);
+          const vy = s.p0[1] + t*(s.p1[1]-s.p0[1]);
+          const vz = s.p0[2] + t*(s.p1[2]-s.p0[2]) - S.indent * 0.35;
+          const d = Math.hypot((yLat - vy) / s.ry, (zTrue - vz) / s.rz);
+          if (d < 1.0) val = 0.04 + 0.03 * noise;
+          else if (d < 1.18) val = Math.min(1, val + 0.45);
+        }
+      });
+      const idx = (row * w + col) * 4;
+      const g = Math.max(0, Math.min(255, Math.round(val * 255)));
+      img.data[idx] = g; img.data[idx+1] = g; img.data[idx+2] = g; img.data[idx+3] = 255;
+    }
+  }
+  ctxU.putImageData(img, 0, 0);
+  // Needle tip marker at apparent depth
+  const cu = ((S.tip[1] - S.py) / fovW + 0.5) * w;
+  const cv = (S.zApp / fovD) * h;
+  if (cu >= 0 && cu <= w && cv >= 0 && cv <= h) {
+    ctxU.fillStyle = Math.abs(S.zApp - S.tip[2]) > 0.35 ? "#fbbf24" : "#4ade80";
+    ctxU.beginPath(); ctxU.arc(cu, cv, 5.5, 0, Math.PI*2); ctxU.fill();
+  }
+}
+
+function update() {
+  const S = computeState();
+  draw3D(S);
+  drawUS(S);
+  const stEl = document.getElementById("k_status");
+  stEl.textContent = S.status;
+  stEl.style.color = S.status === "INSIDE_VEIN_LUMEN" ? "#4ade80" : (S.status.includes("HAZARD") ? "#fb7185" : "#e2e8f0");
+  document.getElementById("k_ratio").textContent = `${S.vRatio.toFixed(2)}x (Art ${S.aRatio.toFixed(2)}x)`;
+  document.getElementById("k_force").textContent = `${S.force.toFixed(2)} N`;
+  document.getElementById("k_zapp").textContent = `${S.zApp.toFixed(1)} mm (${S.sos.toFixed(2)}x)`;
+  document.getElementById("k_near").textContent = `${S.nearId} (${S.nearD.toFixed(1)} mm)`;
+  document.getElementById("k_ind").textContent = `${S.indent.toFixed(2)} mm`;
+}
+
+resizeAll();
+update();
+</script>
+</body>
+</html>

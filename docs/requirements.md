@@ -1,0 +1,17 @@
+# Phantom Design Requirements (Traceable Source of Truth)
+
+**Status:** Preliminary targets for CAIR, IIT Mandi review. Design parameters in `configs/*.yaml` trace to `REQ-*` IDs below.
+
+| ID | Category | Requirement / Target | Source & Access Date | Status |
+|---|---|---|---|---|
+| **REQ-01** | Peripheral Anatomy | Straight & bifurcating vessels matching VATA 3-vein spec: 5 mm vein @ 7.5 mm top depth; 7 mm vein @ 12 mm top depth bifurcating into two 5 mm veins; 9 mm vein @ 15 mm top depth. | VATA 3-vein phantom reference page (user-provided plan, 2026-12-07) | **VERIFIED** (manufacturer spec; not lab-tested) |
+| **REQ-02** | Peripheral Block Envelope | Block footprint $\approx 178 \times 102 \times 32$ mm (or printer-bed modular variant within $200 \times 200$ mm bed). | VATA 3-vein spec & standard FDM printer constraint (2026-12-07) | **VERIFIED** |
+| **REQ-03** | Neck Anatomy (Stage 2) | Internal jugular vein + adjacent common carotid artery pair + rigid landmarks (trachea/clavicle); target diameters, depths, and vein-artery spacing derived from SegThy `us` masks (`configs/design_neck.yaml`). | Blue Phantom BPIJ500 reference + Krönke et al. 2022 SegThy (2026-12-07) | **VERIFIED** (benchmark); Neck YAML uses literature/SegThy fallback until D1 downloaded |
+| **REQ-04** | Speed of Sound | Tissue-mimicking bulk speed of sound $c \approx 1540 \pm 15$ m/s (avoiding pure silicone bulk at $\sim 1000$ m/s which induces $1.54\times$ depth error). | IEC 61685 as quoted in TMM literature (2026-12-07) | **PARTLY VERIFIED** (literature-quoted target) |
+| **REQ-05** | Acoustic Attenuation | Tissue-mimicking bulk attenuation $\alpha \approx 0.5 \pm 0.05$ dB/cm/MHz (7–15 MHz linear probe range). | IEC 61685 as quoted in TMM literature (2026-12-07) | **PARTLY VERIFIED** (literature-quoted target) |
+| **REQ-06** | Needle Compatibility | Supports 18 G to 21 G needles (max OD $\le 1.27$ mm for 18 G) and guidewire/catheter passage; needle OD $\le \frac{1}{3}$ smallest target vessel diameter ($\le 1.67$ mm for 5 mm vein). | Blue Phantom BPIJ500 needle range + proposed DRC rule (2026-12-07) | **VERIFIED** (18–21G); 1/3 ratio is a **PROPOSED** design rule |
+| **REQ-07** | Geometric Margins | Minimum tissue wall margin $\ge 3.0$ mm from every vessel outer wall to all outer block faces and between adjacent non-bifurcating vessels. | Proposed DRC rule (2026-12-07) | **PROPOSED** (confirm with supervisor) |
+| **REQ-08** | Penetration & Probe Fit | Round-trip attenuation loss $\alpha \cdot f_{\text{MHz}} \cdot 2 \cdot d_{\text{cm}} < 60$ dB dynamic range; flat top surface $\ge 40 \times 10$ mm linear probe footprint. | Proposed DRC rule (2026-12-07) | **PROPOSED** (confirm with supervisor) |
+| **REQ-09** | Fluid Path & Mouldability | Continuous fluid lumen path with highest-point air bleed; draft-free mould split and straight/smooth pull-out cores. | Proposed DRC rule (2026-12-07) | **PROPOSED** |
+| **REQ-10** | Mechanics & Durability | Vein compresses under probe pressure; multiple punctures without leaks or permanent bright tracks; self-healing/non-drying; no patented commercial formulas copied. | BPIJ500 / POCL 072 benchmarks + Bikkani 2026 / Nisar 2020 (2026-12-07) | **VERIFIED** (design goal); **LAB DATA NEEDED** |
+| **REQ-11** | Cost & Openness | Material cost substantially below US\$484 (VATA) / US\$2,853 (BPIJ500); open CAD, simulator, and characterization datasets. | Preliminary plan & open-science goal (2026-12-07) | **VERIFIED** (goal) |

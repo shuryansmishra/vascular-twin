@@ -1,0 +1,3 @@
+recipe_id,base,concentration_pct,scatterer_type,scatterer_pct,cycles_or_cure,date,operator,notes
+# Example (uncomment or add real rows only after lab preparation):
+# R01,PVA-c,10.0,talc,0.05,3_freeze_thaw_cycles,YYYY-MM-DD,operator_name,Tissue bulk baseline

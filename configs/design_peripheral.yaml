@@ -1,0 +1,61 @@
+# Peripheral Vascular Access Phantom Design Configuration (Stage 1)
+# All dimensions in mm unless noted. Traces to docs/requirements.md (REQ-01..REQ-09).
+
+phantom_name: "peripheral_vata_stage1"
+stage: 1
+requirement_refs: ["REQ-01", "REQ-02", "REQ-04", "REQ-05", "REQ-06", "REQ-07", "REQ-08", "REQ-09"]
+
+block:
+  length_mm: 178.0       # VATA 17.8 cm (REQ-02)
+  width_mm: 102.0        # VATA 10.2 cm (REQ-02)
+  height_mm: 32.0        # VATA 3.2 cm (REQ-02)
+  housing_max_mm: [200.0, 140.0, 60.0]
+  printer_bed_mm: [220.0, 220.0, 250.0]
+  skin_thickness_mm: 1.0 # Thin pigmented silicone skin layer
+
+acoustics:
+  speed_of_sound_m_s: 1540.0       # IEC 61685 literature target (REQ-04)
+  attenuation_db_cm_mhz: 0.50      # IEC 61685 literature target (REQ-05)
+  probe_frequency_mhz: 10.0        # Linear probe 7-15 MHz midpoint
+  dynamic_range_db: 60.0           # Proposed scanner limit (REQ-08)
+  probe_footprint_mm: [40.0, 10.0] # Proposed linear probe footprint (REQ-08)
+
+design_rules:
+  min_wall_margin_mm: 3.0          # Minimum tissue margin to faces & between separate vessels (REQ-07)
+  max_needle_gauge: 18             # 18G OD = 1.27 mm (REQ-06)
+  needle_od_mm: 1.27               # ISO 9626 18G nominal OD
+  max_needle_to_vessel_ratio: 0.3333 # Needle OD <= vessel_diameter / 3 (REQ-06)
+  mould_wall_thickness_mm: 4.0
+  core_pull_clearance_mm: 15.0
+
+vessels:
+  # Note: VATA specifies depth to TOP of vein; centerline_z_from_top = depth_to_top_mm + diameter_mm / 2
+  - id: "vein_5mm_shallow"
+    kind: "vein"
+    shape: "straight"
+    diameter_mm: 5.0
+    depth_to_top_mm: 7.5           # Centerline depth = 10.0 mm
+    y_offset_mm: -30.0
+    port_diameter_mm: 5.0
+    air_bleed_z_offset_mm: 0.5     # Slight upward slope toward outlet for air bleed
+
+  - id: "vein_7mm_bifurcated"
+    kind: "vein"
+    shape: "bifurcation"
+    diameter_mm: 7.0
+    branch_diameter_mm: 5.0
+    depth_to_top_mm: 12.0          # Trunk centerline = 15.5 mm
+    y_offset_mm: 0.0
+    bifurcation_x_mm: 0.0          # Splits at X = 0 into two 5 mm branches at +/- 12 mm Y
+    branch_spread_y_mm: 12.0
+    port_diameter_mm: 5.0
+    air_bleed_z_offset_mm: 0.5
+
+  - id: "vein_9mm_deep"
+    kind: "vein"
+    shape: "straight"
+    diameter_mm: 9.0
+    depth_to_top_mm: 15.0          # Centerline depth = 19.5 mm (bottom = 24 mm -> 8 mm to bottom face)
+    y_offset_mm: 30.0
+    port_diameter_mm: 6.0
+    air_bleed_z_offset_mm: 0.5

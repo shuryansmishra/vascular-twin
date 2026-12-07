@@ -1,0 +1,90 @@
+phantom_name: neck_ijv_carotid_stage2
+stage: 2
+data_source_status: COMPUTED_FROM_SEGTHY_16_SUBJECTS_12509_SLICES
+requirement_refs:
+- REQ-03
+- REQ-04
+- REQ-05
+- REQ-06
+- REQ-07
+- REQ-08
+- REQ-09
+assumptions:
+- Extracted from SegThy `us` ground-truth masks (32 volumes, 16 healthy volunteers).
+- Probe/skin surface auto-oriented via bright ultrasound interface; depth measured
+  from first non-zero US FOV row along vessel column (which may include thin coupling
+  gel and is not guaranteed identical to physical skin compression).
+- Equivalent diameter = 2 * sqrt(area_mm2 / pi) from voxel spacing (0.12 mm; 0.11
+  mm on subjects 006/026).
+- Subject 028_P3_1_left omits jugular annotation upstream (annotation_gap) and contributes
+  carotid slices only.
+block:
+  length_mm: 160.0
+  width_mm: 120.0
+  height_mm: 45.0
+  housing_max_mm:
+  - 200.0
+  - 160.0
+  - 70.0
+  printer_bed_mm:
+  - 220.0
+  - 220.0
+  - 250.0
+  skin_thickness_mm: 1.5
+acoustics:
+  speed_of_sound_m_s: 1540.0
+  attenuation_db_cm_mhz: 0.5
+  probe_frequency_mhz: 12.0
+  dynamic_range_db: 60.0
+  probe_footprint_mm:
+  - 40.0
+  - 10.0
+design_rules:
+  min_wall_margin_mm: 3.0
+  max_needle_gauge: 18
+  needle_od_mm: 1.27
+  max_needle_to_vessel_ratio: 0.3333
+  mould_wall_thickness_mm: 4.0
+  core_pull_clearance_mm: 15.0
+segthy_summary_stats_mm:
+  status: COMPUTED_FROM_SEGTHY_16_SUBJECTS_12509_SLICES
+  carotid_equiv_diameter_mm:
+    p05: 5.145
+    median: 6.705
+    p95: 7.97
+  jugular_equiv_diameter_mm:
+    p05: 2.551
+    median: 5.946
+    p95: 11.437
+  vein_artery_centroid_dist_mm:
+    p05: 5.8
+    median: 9.14
+    p95: 14.162
+  carotid_depth_to_top_mm:
+    p05: 2.09
+    median: 12.24
+    p95: 20.64
+  jugular_depth_to_top_mm:
+    p05: 2.76
+    median: 11.4
+    p95: 21.12
+vessels:
+- id: internal_jugular_vein
+  kind: vein
+  shape: straight
+  diameter_mm: 5.946
+  depth_to_top_mm: 11.4
+  y_offset_mm: -4.66
+  port_diameter_mm: 6.0
+  air_bleed_z_offset_mm: 0.5
+- id: common_carotid_artery
+  kind: artery
+  shape: straight
+  diameter_mm: 6.705
+  depth_to_top_mm: 12.24
+  y_offset_mm: 4.66
+  port_diameter_mm: 5.0
+  air_bleed_z_offset_mm: 0.5
+landmarks:
+  trachea_approx_y_mm: 24.0
+  clavicle_end_x_mm: 62.0

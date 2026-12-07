@@ -1,0 +1,114 @@
+{
+  "design": {
+    "phantom_name": "peripheral_vata_stage1",
+    "block_mm": {
+      "length": 178.0,
+      "width": 102.0,
+      "height": 32.0
+    },
+    "vessels": [
+      {
+        "id": "vein_5mm_shallow",
+        "shape": "straight",
+        "diameter_mm": 5.0,
+        "depth_to_top_mm": 7.5,
+        "centerline_depth_mm": 10.0,
+        "y_offset_mm": -30.0
+      },
+      {
+        "id": "vein_7mm_bifurcated",
+        "shape": "bifurcation",
+        "diameter_mm": 7.0,
+        "depth_to_top_mm": 12.0,
+        "centerline_depth_mm": 15.5,
+        "y_offset_mm": 0.0
+      },
+      {
+        "id": "vein_9mm_deep",
+        "shape": "straight",
+        "diameter_mm": 9.0,
+        "depth_to_top_mm": 15.0,
+        "centerline_depth_mm": 19.5,
+        "y_offset_mm": 30.0
+      }
+    ]
+  },
+  "mesh_checks": {
+    "tissue_block": {
+      "stl_path": "reports/cad/peripheral_vata_stage1_tissue_block.stl",
+      "is_watertight": true,
+      "cadquery_volume_mm3": 559412.15,
+      "trimesh_volume_mm3": 559429.42,
+      "volume_rel_error": 3e-05,
+      "bounds_mm": [
+        [
+          -89.0,
+          -51.0,
+          -32.0
+        ],
+        [
+          89.0,
+          51.0,
+          0.0
+        ]
+      ]
+    },
+    "mould_lower": {
+      "stl_path": "reports/cad/peripheral_vata_stage1_mould_lower.stl",
+      "is_watertight": true,
+      "cadquery_volume_mm3": 166514.33,
+      "trimesh_volume_mm3": 166514.73,
+      "volume_rel_error": 0.0,
+      "bounds_mm": [
+        [
+          -97.0,
+          -59.0,
+          -36.0
+        ],
+        [
+          97.0,
+          59.0,
+          -11.0
+        ]
+      ]
+    },
+    "mould_upper": {
+      "stl_path": "reports/cad/peripheral_vata_stage1_mould_upper.stl",
+      "is_watertight": true,
+      "cadquery_volume_mm3": 74559.22,
+      "trimesh_volume_mm3": 74560.13,
+      "volume_rel_error": 1e-05,
+      "bounds_mm": [
+        [
+          -97.0,
+          -59.0,
+          -16.0
+        ],
+        [
+          97.0,
+          59.0,
+          0.0
+        ]
+      ]
+    },
+    "cores": {
+      "stl_path": "reports/cad/peripheral_vata_stage1_cores.stl",
+      "is_watertight": true,
+      "cadquery_volume_mm3": 26469.93,
+      "trimesh_volume_mm3": 26446.62,
+      "volume_rel_error": 0.00088,
+      "bounds_mm": [
+        [
+          -104.01,
+          -33.5,
+          -25.3
+        ],
+        [
+          110.0,
+          36.3,
+          -6.0
+        ]
+      ]
+    }
+  }
+}

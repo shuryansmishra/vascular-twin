@@ -1,0 +1,39 @@
+{
+  "level1_bmode_png": "reports/sim/level1_bmode_SIMULATED.png",
+  "sos_check_png": "reports/sim/speed_of_sound_check_SIMULATED.png",
+  "needle_force_png": "reports/sim/needle_force_traces_SIMULATED.png",
+  "speed_of_sound_check": {
+    "depth_1540_mm": 11.99191416309013,
+    "depth_1000_mm": 18.48277541899441,
+    "ratio": 1.5412698229514084
+  },
+  "mean_cnr_db": 5.994,
+  "level2_kwave": {
+    "rf_shape": [
+      64,
+      471
+    ],
+    "rf_max_pa": 126410.921875,
+    "grid_shape": [
+      96,
+      96
+    ],
+    "dx_mm": 0.3,
+    "status": "SIMULATED_KWAVE_CPU_OK",
+    "png": "reports/sim/level2_kwave_SIMULATED.png"
+  },
+  "level2_kwave_neck": {
+    "rf_shape": [
+      100,
+      728
+    ],
+    "rf_max_pa": 115881.484375,
+    "grid_shape": [
+      96,
+      128
+    ],
+    "dx_mm": 0.35,
+    "status": "SIMULATED_KWAVE_NECK_CPU_OK",
+    "png": "reports/sim/level2_kwave_neck_SIMULATED.png"
+  }
+}

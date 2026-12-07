@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software or digital-twin design files, please cite them as below."
+title: "Ultrasound-Guided Vascular Access Phantom with a Digital Twin"
+type: software
+authors:
+  - family-names: "Mishra"
+    given-names: "Shuryans"
+    affiliation: "CAIR, IIT Mandi (Research Task)"
+date-released: "2026-12-07"
+license: "MIT"
+keywords:
+  - ultrasound phantom
+  - vascular access
+  - digital twin
+  - CadQuery
+  - reinforcement learning
+  - medical imaging

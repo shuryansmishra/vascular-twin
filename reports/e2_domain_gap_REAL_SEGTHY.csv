@@ -1,0 +1,3 @@
+domain,n_images,checkpoint,dice,mean_cnr_db
+SIMULATED_digital_twin,20,LOADED_e1_REAL_SEGTHY_sim_seed0.pt,0.0258,6.41
+REAL_PHANTOM_SCANS_LAB_DATA_NEEDED,0,LOADED_e1_REAL_SEGTHY_sim_seed0.pt,,
